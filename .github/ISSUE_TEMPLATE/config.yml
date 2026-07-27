@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/RandilFdo/Clueless/blob/main/CONTRIBUTING.md
+    about: How to set up, test a change by hand, and what gets a PR sent back.
+  - name: Worked example
+    url: https://github.com/RandilFdo/Clueless/blob/main/skills/clueless/references/worked-example.md
+    about: The standard a good explanation is held to. Read this before proposing method changes.

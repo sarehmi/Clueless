@@ -1,0 +1,70 @@
+name: "Wrong explanation"
+description: "Clueless said something about code that wasn't true. This is the bug that matters most."
+title: "[wrong] "
+labels: ["wrong-explanation", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A confidently wrong explanation is worse than no explanation — someone may be about to
+        repeat it to a reviewer. These reports are the highest-value contribution to this project,
+        so thank you for filing one.
+
+  - type: textarea
+    id: code
+    attributes:
+      label: The code
+      description: The snippet Clueless was explaining. Trim it to the smallest piece that still shows the problem.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: said
+    attributes:
+      label: What Clueless said
+      description: Paste its explanation verbatim, including any "if the examiner asks" note that was wrong.
+    validations:
+      required: true
+
+  - type: textarea
+    id: truth
+    attributes:
+      label: What is actually true
+      description: The correct explanation, and how you know — docs, a test, the source, or an experiment.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: rule
+    attributes:
+      label: Which rule failed?
+      description: Best guess is fine.
+      options:
+        - "1 — Ground before explaining (it asserted instead of reading/verifying)"
+        - "2 — Altitude (too advanced, or too basic, for the stated level)"
+        - "3 — Connections (claimed a wrong relationship between files)"
+        - "4 — Consequences (wrong about what breaks)"
+        - "5 — Defense framing (the drill answer would not survive a reviewer)"
+        - "6 — Digestible (dumped everything at once)"
+        - "7 — Honest and kind (overclaimed certainty, or the tone was condescending)"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: input
+    id: language
+    attributes:
+      label: Language / framework
+      placeholder: "Python 3.12, ROS 2 Jazzy, TypeScript + React, ..."
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Clueless version
+      description: "`claude plugin list`, or the commit SHA if you installed by copying."
+      placeholder: "0.1.0"
+    validations:
+      required: false

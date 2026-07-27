@@ -1,0 +1,44 @@
+name: "Didn't trigger / triggered wrongly"
+description: "Clueless should have activated and didn't, or activated when it shouldn't have."
+title: "[trigger] "
+labels: ["triggering"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The `description` field in `SKILL.md` is the only thing that decides when this skill fires.
+        Real phrases people actually type are worth far more than invented synonyms, so these
+        reports directly improve it.
+
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What you typed
+      description: Verbatim, please — the exact wording is the whole point.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: direction
+    attributes:
+      label: What went wrong
+      options:
+        - "It should have activated but didn't"
+        - "It activated when it shouldn't have"
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+    validations:
+      required: true
+
+  - type: input
+    id: host
+    attributes:
+      label: Host
+      placeholder: "Claude Code CLI 2.1.x / Desktop app / VS Code extension"
+    validations:
+      required: false
