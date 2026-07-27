@@ -6,7 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) as interpreted in
 [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
-## [Unreleased]
+## [0.2.0] - 2026-07-27
+
+### Changed
+
+- **Capture is now the default, not a choice.** On any code writing or editing task the skill
+  writes at full speed and captures the semantic memory silently, then teaches only when asked.
+  Nobody wants a lecture mid-deadline.
+- **Rewrote how explanations are shaped**, which was the real quality problem. The old section
+  template prescribed a paragraph per line followed by a block of ritual headings, and produced
+  exactly that. Now: never narrate the skill or the method, one bullet per symbol rather than a
+  paragraph per line, a one-sentence plain-English synthesis after decomposing, tables for
+  repeated constructs instead of explaining the same thing eight times, connections and
+  consequences woven in where they land, and a recap plus specific handoff closing each chunk.
+- Documented two honest constraints: the memory write is a visible tool call, so "silent" means
+  undiscussed rather than invisible; and the skill asks once whether `.clueless/` should be
+  committed rather than deciding for the user.
+
+## [0.1.0 additions carried forward]
 
 ### Added
 

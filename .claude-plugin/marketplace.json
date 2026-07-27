@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "clueless",
-      "description": "Line-by-line code teaching that leaves you able to defend every line in a code review or viva.",
+      "description": "Captures the reasoning while it codes, then teaches it back line by line so you can defend every line in a review or viva.",
       "source": "./",
       "category": "learning"
     }
