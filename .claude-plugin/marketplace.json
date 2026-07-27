@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "clueless",
+  "description": "Everyone can write code now. Almost nobody can defend it. Clueless teaches you your own codebase, line by line.",
+  "owner": {
+    "name": "Randil Fernando",
+    "url": "https://github.com/RandilFdo"
+  },
+  "plugins": [
+    {
+      "name": "clueless",
+      "description": "Line-by-line code teaching that leaves you able to defend every line in a code review or viva.",
+      "source": "./",
+      "category": "learning"
+    }
+  ]
+}

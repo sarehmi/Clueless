@@ -1,0 +1,20 @@
+{
+  "name": "clueless",
+  "version": "0.1.0",
+  "description": "Teaches you the code line by line until you can defend every line of it to a reviewer or examiner. Grounded in the real files, tuned to your level, framed for defense.",
+  "author": {
+    "name": "Randil Fernando",
+    "url": "https://github.com/RandilFdo"
+  },
+  "homepage": "https://github.com/RandilFdo/Clueless",
+  "repository": "https://github.com/RandilFdo/Clueless",
+  "license": "MIT",
+  "keywords": [
+    "code-explanation",
+    "learning",
+    "code-review",
+    "viva",
+    "onboarding",
+    "teaching"
+  ]
+}
