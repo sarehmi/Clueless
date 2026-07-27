@@ -141,6 +141,34 @@ def check_links(path, text):
             fail(rel, f"link points at a file that does not exist: {target}")
 
 
+def check_github_yaml():
+    """Issue forms and workflows are YAML too, and break the same way SKILL.md does.
+
+    An unquoted "word: word" inside a description silently disables the whole form,
+    which is exactly the bug this script was written for.
+    """
+    targets = []
+    for sub in (".github/ISSUE_TEMPLATE", ".github/workflows"):
+        directory = os.path.join(ROOT, sub)
+        if not os.path.isdir(directory):
+            continue
+        targets += [
+            os.path.join(directory, f)
+            for f in sorted(os.listdir(directory))
+            if f.endswith((".yml", ".yaml"))
+        ]
+
+    for path in targets:
+        rel = os.path.relpath(path, ROOT)
+        try:
+            with open(path, encoding="utf-8") as fh:
+                yaml.safe_load(fh)
+        except yaml.YAMLError as exc:
+            fail(rel, f"is not valid YAML -> GitHub will ignore this file.\n    {exc}")
+            continue
+        print(f"  ok  {rel}")
+
+
 def check_manifests():
     """A plugin.json name that drifts from the skill name breaks /plugin install."""
     import json
@@ -176,6 +204,7 @@ def main():
     for skill_dir in skill_dirs:
         check_skill(skill_dir)
     check_manifests()
+    check_github_yaml()
 
     # Everything on stdout so CI logs stay in order.
     for warning in warnings:

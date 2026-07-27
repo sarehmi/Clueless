@@ -11,7 +11,7 @@
 
 - [ ] `python3 scripts/validate_skills.py` passes
 - [ ] I installed this branch (`cp -r skills/clueless ~/.claude/skills/`) and ran it on real code I didn't write
-- [ ] `SKILL.md` is still under the 5000-token budget — new depth went into `references/` or `examples/`
+- [ ] `SKILL.md` is still under the 5000-token budget, with new depth going into `references/` or `examples/`
 - [ ] Nothing here lets the model explain code it hasn't opened (rule 1 outranks everything)
 - [ ] No phrasing that could land as "you should already know this" (rule 7)
 

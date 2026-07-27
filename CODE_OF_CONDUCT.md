@@ -14,7 +14,7 @@ Clueless exists because people get made to feel stupid about code they don't und
 
 ## Not acceptable
 
-Harassment, insults, or personal attacks. Discriminatory language of any kind. Sexualised language or imagery. Publishing others' private information. Sustained disruption of discussion. Condescension toward people who are learning — including sarcasm dressed as helpfulness.
+Harassment, insults, or personal attacks. Discriminatory language of any kind. Sexualised language or imagery. Publishing others' private information. Sustained disruption of discussion. Condescension toward people who are learning, including sarcasm dressed as helpfulness.
 
 ## Scope
 
@@ -24,7 +24,7 @@ This applies in issues, pull requests, discussions, commit messages, and anywher
 
 Report anything that breaks this to **randilfernando829@gmail.com**. Reports stay private. Maintainers will respond as promptly as they can, and may edit, remove, or reject contributions, or ban a participant, for behaviour that violates this document.
 
-Maintainers are held to this standard too — more strictly, not less.
+Maintainers are held to this standard too, more strictly, not less.
 
 ## Attribution
 

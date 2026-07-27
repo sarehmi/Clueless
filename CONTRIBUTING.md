@@ -1,6 +1,6 @@
 # Contributing to Clueless
 
-Thanks for helping. Clueless is a prompt, not a program — which means the review bar is about *teaching quality*, not code style.
+Thanks for helping. Clueless is a prompt, not a program, which means the review bar is about *teaching quality*, not code style.
 
 ## Setup
 
@@ -13,7 +13,7 @@ python3 scripts/validate_skills.py
 
 CI runs exactly that on every PR. It checks that each `skills/*/SKILL.md`:
 
-- has frontmatter that is **valid YAML** — the most common way to break a skill is an unquoted `something: something` inside a long `description`, which makes the whole file fail to load
+- has frontmatter that is **valid YAML**. The most common way to break a skill is an unquoted `something: something` inside a long `description`, which makes the whole file fail to load
 - has a `name` that is lowercase kebab-case and **matches its folder name**
 - has a substantial `description` containing quoted trigger phrases
 - has a body **under 5000 tokens**
@@ -43,7 +43,7 @@ Then run `/clueless` on a file you didn't write and check the output against the
 
 **Explanations that assert instead of verify.** Rule 1 outranks everything else. Any wording that lets the model describe code it hasn't opened is a bug, however well it reads.
 
-**Anything that makes the tone condescending.** The name points at the problem, never at the person. If a phrasing could land as "you should already know this", it doesn't ship. This is not a style preference — a learner who feels judged stops asking, and then the skill has failed at the only thing it does.
+**Anything that makes the tone condescending.** The name points at the problem, never at the person. If a phrasing could land as "you should already know this", it doesn't ship. This is not a style preference. A learner who feels judged stops asking, and then the skill has failed at the only thing it does.
 
 ## Reporting a bad explanation
 
@@ -53,17 +53,17 @@ The most useful issue you can file: paste the code, what Clueless said, and what
 
 ### Branches and commits
 
-Work on a branch off `main`, named `type/short-description` — `fix/`, `feat/`, `docs/`, `example/`, `chore/`. `main` is protected by CI; everything lands via PR.
+Work on a branch off `main`, named `type/short-description`, one of `fix/`, `feat/`, `docs/`, `example/`, `chore/`. `main` is protected by CI; everything lands via PR.
 
 Commit subjects are imperative and lowercase after the type prefix: `fix: stop asserting import behavior without reading the module`. Keep the subject under 72 characters and put the reasoning in the body.
 
 ### Versioning
 
-Semantic versioning, interpreted for a skill rather than a library — the "API" is the behaviour a user depends on:
+Semantic versioning, interpreted for a skill rather than a library, so the "API" is the behaviour a user depends on:
 
-- **major** — the method changes in a way that makes sessions materially different. Dropping or replacing one of the seven rules.
-- **minor** — new modes, new trigger phrases, new references or examples, new tooling.
-- **patch** — corrections to explanations, typos, tightened wording, CI fixes.
+- **major**: the method changes in a way that makes sessions materially different. Dropping or replacing one of the seven rules.
+- **minor**: new modes, new trigger phrases, new references or examples, new tooling.
+- **patch**: corrections to explanations, typos, tightened wording, CI fixes.
 
 Three files carry the version and must agree: `.claude-plugin/plugin.json`, `CHANGELOG.md`, and the git tag.
 
@@ -72,12 +72,12 @@ Three files carry the version and must agree: `.claude-plugin/plugin.json`, `CHA
 1. Move `[Unreleased]` entries into a new version heading in `CHANGELOG.md`.
 2. Bump `version` in `.claude-plugin/plugin.json`.
 3. `python3 scripts/validate_skills.py`
-4. `claude plugin tag` — creates the `clueless--v{version}` tag and validates that `plugin.json` and the marketplace entry agree on the version.
+4. `claude plugin tag`, which creates the `clueless--v{version}` tag and validates that `plugin.json` and the marketplace entry agree on the version.
 5. Push the tag. Anyone who ran `/plugin marketplace add RandilFdo/Clueless` picks it up on update.
 
 ### Labels
 
-`wrong-explanation` is the priority label — it means someone was told something untrue about their code. `triggering` covers activation problems, `enhancement` new capability, `good first issue` a scoped starting point, `method` anything touching the seven rules (highest review bar), `tokens` changes that affect what every user pays per session.
+`wrong-explanation` is the priority label, because it means someone was told something untrue about their code. `triggering` covers activation problems, `enhancement` new capability, `good first issue` a scoped starting point, `method` anything touching the seven rules (highest review bar), `tokens` changes that affect what every user pays per session.
 
 ## Code of Conduct
 

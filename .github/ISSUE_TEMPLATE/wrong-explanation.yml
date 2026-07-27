@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        A confidently wrong explanation is worse than no explanation — someone may be about to
+        A confidently wrong explanation is worse than no explanation, because someone may be about to
         repeat it to a reviewer. These reports are the highest-value contribution to this project,
         so thank you for filing one.
 
@@ -31,7 +31,7 @@ body:
     id: truth
     attributes:
       label: What is actually true
-      description: The correct explanation, and how you know — docs, a test, the source, or an experiment.
+      description: "The correct explanation, and how you know: docs, a test, the source, or an experiment."
     validations:
       required: true
 
@@ -41,13 +41,13 @@ body:
       label: Which rule failed?
       description: Best guess is fine.
       options:
-        - "1 — Ground before explaining (it asserted instead of reading/verifying)"
-        - "2 — Altitude (too advanced, or too basic, for the stated level)"
-        - "3 — Connections (claimed a wrong relationship between files)"
-        - "4 — Consequences (wrong about what breaks)"
-        - "5 — Defense framing (the drill answer would not survive a reviewer)"
-        - "6 — Digestible (dumped everything at once)"
-        - "7 — Honest and kind (overclaimed certainty, or the tone was condescending)"
+        - "1. Ground before explaining (it asserted instead of reading or verifying)"
+        - "2. Depth (wrong level for what was asked for)"
+        - "3. Connections (claimed a wrong relationship between files)"
+        - "4. Consequences (wrong about what breaks)"
+        - "5. Defense framing (the drill answer would not survive a reviewer)"
+        - "6. Digestible (dumped everything at once)"
+        - "7. Honest and kind (overclaimed certainty, or the tone was condescending)"
         - "Not sure"
     validations:
       required: true

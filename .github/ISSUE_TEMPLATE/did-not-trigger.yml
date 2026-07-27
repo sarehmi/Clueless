@@ -14,7 +14,7 @@ body:
     id: prompt
     attributes:
       label: What you typed
-      description: Verbatim, please — the exact wording is the whole point.
+      description: Verbatim, please, because the exact wording is the whole point.
     validations:
       required: true
 

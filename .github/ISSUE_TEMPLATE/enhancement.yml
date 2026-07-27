@@ -23,11 +23,11 @@ body:
     attributes:
       label: Where does this land?
       options:
-        - "SKILL.md — the method itself (highest bar, loads on every activation)"
-        - "references/ — depth loaded on demand"
-        - "examples/ — a worked transcript, human-facing only"
-        - "description — trigger phrases"
-        - "tooling — validator, CI, packaging"
+        - "SKILL.md, the method itself (highest bar, loads on every activation)"
+        - "references/, depth loaded on demand"
+        - "examples/, a worked transcript, human-facing only"
+        - "description, the trigger phrases"
+        - "tooling: validator, CI, packaging"
     validations:
       required: true
 

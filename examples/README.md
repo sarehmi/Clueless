@@ -1,6 +1,6 @@
 # Examples
 
-Worked transcripts: the same code explained the way most tools explain it, then the way Clueless does. They exist to make the target depth concrete — for contributors, and for anyone deciding whether this skill is worth installing.
+Worked transcripts: the same code explained the way most tools explain it, then the way Clueless does. They exist to make the target depth concrete, both for contributors, and for anyone deciding whether this skill is worth installing.
 
 | Example | Language | Shows |
 |---|---|---|
@@ -10,22 +10,22 @@ Worked transcripts: the same code explained the way most tools explain it, then 
 
 There are two homes, and the split is deliberate:
 
-- **`skills/clueless/references/`** — the one canonical example the skill itself loads at runtime, on demand. Keep this small. Every file here costs context when it loads.
-- **`examples/`** (here) — everything else. Extra languages, extra domains, longer transcripts. These are documentation for humans; the skill never loads them, so they can be as long as they need to be.
+- **`skills/clueless/references/`**: the canonical example the skill itself loads at runtime, on demand. Keep this small. Every file here costs context when it loads.
+- **`examples/`** (here): everything else. Extra languages, extra domains, longer transcripts. These are documentation for humans; the skill never loads them, so they can be as long as they need to be.
 
 ## Contributing an example
 
-Pick a snippet with real teaching value — something where the obvious reading is wrong, or where the interesting part is how it connects to another file. Trivial code makes a boring transcript.
+Pick a snippet with real teaching value, something where the obvious reading is wrong, or where the interesting part is how it connects to another file. Trivial code makes a boring transcript.
 
 Each example should show all seven rules doing visible work:
 
-1. **Grounded** — reference real neighbouring files and line numbers, even in an illustrative sample. If the code is invented for the example, say so at the top, like the Python one does.
-2. **Altitude** — state which mode you're demonstrating (beginner word-by-word, or tricky-lines-only).
-3. **Connections** — at least one `file:line → file:line` trace.
-4. **Consequences** — at least one "delete this line and X breaks".
-5. **Defense** — at least two "if the examiner asks / you answer" pairs.
-6. **Digestible** — split into sections with continue prompts, not one wall.
-7. **Honest** — if the sample code has a flaw, catch it. A transcript that praises broken code teaches the wrong instinct.
+1. **Grounded.** Reference real neighbouring files and line numbers, even in an illustrative sample. If the code is invented for the example, say so at the top, like the Python one does.
+2. **Depth.** State which of the three depths you're demonstrating: Simple, Standard or Deep.
+3. **Connections.** At least one `file:line` to `file:line` trace.
+4. **Consequences.** At least one "delete this line and X breaks".
+5. **Defense.** At least two "if the examiner asks / you answer" pairs.
+6. **Digestible.** Split into sections with continue prompts, not one wall.
+7. **Honest.** If the sample code has a flaw, catch it. A transcript that praises broken code teaches the wrong instinct.
 
 End with a short before/after table like the Python example does, so the difference is legible at a glance.
 
