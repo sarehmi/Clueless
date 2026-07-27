@@ -132,15 +132,17 @@ python3 scripts/validate_skills.py
 
 CI runs the same check on every PR. It catches the failure that actually bites — frontmatter that isn't valid YAML, which makes the skill silently fail to load — plus name/folder drift, an over-budget body, and dead links. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Good first issues
+## Contributing
 
-- **`references/` packs for more languages.** The current worked example is Python. Ports to C++, TypeScript, SQL, and ROS 2 launch files would each be a self-contained PR.
-- **A reviewer-question bank.** Curate the questions that actually come up per domain — concurrency, SQL query plans, memory ownership, React re-renders — so the drill round gets sharper.
-- **A `/clueless diff` mode.** Explain only what changed in the working diff or a PR, with enough surrounding context to make the change make sense.
-- **Spaced-repetition export.** When the user asks for a file, optionally emit Anki-style Q&A cards alongside the prose.
-- **Non-English teaching mode.** The method is language-agnostic in both senses; explanations in the learner's first language would widen reach a lot.
-- **A worked example where the code is wrong.** Clueless is meant to flag bugs it finds mid-explanation. A reference showing that done tactfully would set the standard.
-- **Accessibility pass on output formatting.** Line-numbered code blocks and drill questions could render better for screen readers.
+Start with [good first issues](https://github.com/RandilFdo/Clueless/labels/good%20first%20issue) — worked examples in [C++](https://github.com/RandilFdo/Clueless/issues/1) and [SQL](https://github.com/RandilFdo/Clueless/issues/2), a [`/clueless diff` mode](https://github.com/RandilFdo/Clueless/issues/3), a [reviewer-question bank](https://github.com/RandilFdo/Clueless/issues/4), and [non-English teaching](https://github.com/RandilFdo/Clueless/issues/7).
+
+The highest-value thing you can file is a [wrong explanation](https://github.com/RandilFdo/Clueless/issues/new?template=wrong-explanation.yml). Someone may be about to repeat it to a reviewer, and those failures are invisible unless reported.
+
+Setup, the review bar, and versioning conventions: [CONTRIBUTING.md](CONTRIBUTING.md). Behaviour expectations: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Release history: [CHANGELOG.md](CHANGELOG.md).
+
+## Open question
+
+Teaching costs more output tokens than summarising. The claim worth testing is that it costs fewer **tokens to competence** — and fewer across a task's whole lifetime, since someone who understands the code comes back with fewer confused follow-ups. Nobody has measured it. [Issue #6](https://github.com/RandilFdo/Clueless/issues/6) is the harness for finding out.
 
 ## FAQ
 
