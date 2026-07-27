@@ -31,6 +31,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) as interpr
   not trigger a false stale.
 - `tests/test_memory.py`, run in CI, covering fresh, semantically changed, reformatted,
   deleted-symbol, deleted-file, absent-memory and JSON-output cases.
+- Transparent wordmark in `assets/`, in a black variant for light backgrounds and a white one
+  for dark, selected automatically in the README via `prefers-color-scheme`. Generated from
+  `Design/Clueless.png` by `scripts/make_logo.py`, which uses the source luminance as the alpha
+  channel so the antialiased curves and the question mark inside the C stay smooth.
 
 ### Changed
 

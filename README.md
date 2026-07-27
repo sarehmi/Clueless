@@ -1,4 +1,9 @@
-<h1 align="center">Clueless</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <img src="assets/logo.png" width="420" alt="Clueless">
+  </picture>
+</p>
 
 <p align="center">
   <em>Everyone can write code now. Almost nobody can defend it.</em>
@@ -166,6 +171,8 @@ skills/clueless/references/           loaded on demand, not on every activation
 examples/                             worked transcripts, human-facing only
 scripts/validate_skills.py            frontmatter, budget and link validation
 scripts/clueless_memory.py            semantic memory staleness verification
+scripts/make_logo.py                  regenerates assets/ from Design/
+assets/                               transparent wordmark, light and dark
 tests/test_memory.py                  regression tests for the staleness check
 AGENTS.md                             condensed ruleset for non-Claude agents
 ```
