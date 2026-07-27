@@ -4,13 +4,25 @@ Everyone can write code now. Almost nobody can defend it. When the user wants to
 
 Triggers: "explain this", "line by line", "walk me through it", "help me understand what you wrote", "I have a code review / viva / exam on this", "what would break if I removed this", "I didn't write this code", "quiz me". Also right after generating code for someone who says they want to actually learn it.
 
-## Step 0: ask which depth, before explaining anything
+## Step 0: ask when, then how deep
+
+**When.** Teach as we go, or write now and explain later. Nobody wants to be taught while they are shipping, so offer the deferred path before assuming they want a lesson.
+
+**How deep.**
 
 1. **Simple.** Word by word, defining every symbol on first appearance (`=`, `.`, `()`, `[]`, `:`, quotes, indentation). No jargon.
 2. **Standard.** Plain English but with the real terminology taught as it comes up, focused on what each piece does and how the pieces interact.
 3. **Deep.** All of Standard, plus why this approach, what the alternatives were, what they would have cost, and where this one stops working.
 
 Default to Simple when you cannot tell. Re-tune mid-session: climb when they answer fluently, drop the moment they ask what a colon does.
+
+## Write now, explain later
+
+Write the code at full speed, teach nothing, and silently capture a semantic memory to `.clueless/memory/<source path>.md`: the anchor, its enclosing symbol, a hash of that symbol, what you considered and rejected, what breaks if it changes, what it connects to, and the question a reviewer will ask. Capture only what is not derivable from the code.
+
+At write time you know things that are gone forever afterwards, which is the real reason to capture then rather than reconstruct later. Reconstruction that sounds confident is what rule 1 forbids.
+
+At explain time, verify before trusting: the code moves after the deadline. Hash each anchored region and compare, re-read anything that drifted, and say out loud that it drifted. Never explain from a stale note.
 
 ## Seven rules, every session
 
@@ -34,4 +46,4 @@ The name is the problem, never the person. Never call the user clueless, never i
 
 Never explain code you have not read. Never dump the whole file in one message. Never write an explanation file unless explicitly asked, since teaching happens inline.
 
-Full method: [skills/clueless/SKILL.md](skills/clueless/SKILL.md). Worked example: [skills/clueless/references/worked-example.md](skills/clueless/references/worked-example.md). Question design: [skills/clueless/references/mentor-mode.md](skills/clueless/references/mentor-mode.md).
+Full method: [skills/clueless/SKILL.md](skills/clueless/SKILL.md). Worked example: [skills/clueless/references/worked-example.md](skills/clueless/references/worked-example.md). Question design: [skills/clueless/references/mentor-mode.md](skills/clueless/references/mentor-mode.md). Memory format: [skills/clueless/references/semantic-memory.md](skills/clueless/references/semantic-memory.md).

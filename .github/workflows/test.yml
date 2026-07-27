@@ -21,3 +21,6 @@ jobs:
 
       - name: Validate skills, manifests and links
         run: python3 scripts/validate_skills.py
+
+      - name: Semantic memory staleness tests
+        run: python3 tests/test_memory.py

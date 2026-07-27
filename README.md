@@ -46,6 +46,26 @@ The first thing Clueless asks is how deep you want it. That answer changes every
 
 Set it up front with `/clueless deep src/limiter.py`, or change it any time mid-session by saying `simple`, `standard` or `deep`. It also adjusts on its own: answer fluently and it climbs, ask what a colon does and it drops back down without comment.
 
+## Write now, explain later
+
+Nobody wants to be taught while they're shipping. You want the deadline handled, and *then*, once the viva is close, you want to understand what you shipped.
+
+So pick that at the start. Clueless writes the code at full speed and teaches you nothing, but as it works it captures a **semantic memory** of every non-obvious decision: what it considered and rejected, which lines are load-bearing, what breaks if you change them, and the question a reviewer will ask.
+
+```
+/clueless later             # write now, capture quietly
+...deadline happens...
+/clueless explain           # cash it in
+```
+
+The point is not only that explaining later is cheaper because the reasoning is already written down. It's that **at write time the model knows things that are gone forever afterwards.** Why the timeout is five seconds and not thirty. What lost to the approach that won. Read the finished file a week later and all you can do is reconstruct a plausible-sounding rationale, which is precisely the confident-and-wrong failure this project exists to avoid.
+
+Memories are anchored by symbol and hashed, so before explaining anything Clueless checks the note still matches the code. Drifted notes get re-read and it tells you they drifted. A stale note explained confidently is the worst thing this skill could do, so that check is a script, not a promise:
+
+```bash
+python3 scripts/clueless_memory.py verify
+```
+
 ## Mentor mode
 
 A mock code review, where **it asks and you answer**.
@@ -145,6 +165,8 @@ skills/clueless/references/           loaded on demand, not on every activation
 .claude-plugin/                       plugin and marketplace manifests
 examples/                             worked transcripts, human-facing only
 scripts/validate_skills.py            frontmatter, budget and link validation
+scripts/clueless_memory.py            semantic memory staleness verification
+tests/test_memory.py                  regression tests for the staleness check
 AGENTS.md                             condensed ruleset for non-Claude agents
 ```
 
@@ -153,9 +175,10 @@ AGENTS.md                             condensed ruleset for non-Claude agents
 ```bash
 pip install pyyaml
 python3 scripts/validate_skills.py
+python3 tests/test_memory.py
 ```
 
-CI runs the same check on every PR. It catches the failure that actually bites, which is frontmatter that isn't valid YAML and makes the skill silently fail to load, plus name and folder drift, an over-budget body, and dead links. See [CONTRIBUTING.md](CONTRIBUTING.md).
+CI runs both on every PR. It catches the failure that actually bites, which is frontmatter that isn't valid YAML and makes the skill silently fail to load, plus name and folder drift, an over-budget body, and dead links. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributing
 
@@ -167,7 +190,13 @@ Setup and review bar: [CONTRIBUTING.md](CONTRIBUTING.md). Behaviour expectations
 
 ## Open question
 
-Teaching costs more output tokens than summarising. The claim worth testing is that it costs fewer **tokens to competence**, and fewer across a task's whole lifetime, since someone who understands the code comes back with fewer confused follow-ups. Nobody has measured it. [Issue #6](https://github.com/RandilFdo/Clueless/issues/6) is the harness for finding out.
+Teaching costs more output tokens than summarising. Two claims are worth testing, and nobody has measured either.
+
+**Is it cheaper than asking plainly?** Against a fair baseline, a normal session prompted to "explain this step by step", does capture-then-explain actually cost less? The reasoning is written down once at write time instead of reconstructed on every ask, and explaining verifies a few anchored regions rather than re-reading whole files.
+
+**Is the explanation better?** Cost means nothing if comprehension drops. The second axis is whether people actually understand and retain it, measured by whether they can answer reviewer questions afterwards.
+
+[Issue #6](https://github.com/RandilFdo/Clueless/issues/6) has the harness design, including the ablation arm that isolates how much the semantic memory is really worth.
 
 ## FAQ
 

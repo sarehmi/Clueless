@@ -19,6 +19,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) as interpr
   an honest readout of what to revise.
 - `skills/clueless/references/mentor-mode.md`, covering question design, how to write
   distractors a real person would believe, and how to grade without discouraging anyone.
+- Write-now-explain-later mode. Step 0 now asks *when* before *how deep*. Choosing "later"
+  writes code at full speed while silently capturing a semantic memory of every non-obvious
+  decision, cashed in afterwards with `/clueless explain`. The reason to capture at write time
+  is fidelity rather than cost: what was considered and rejected is irrecoverable once the
+  session ends, and reconstructing it later is exactly the confabulation rule 1 forbids.
+- `skills/clueless/references/semantic-memory.md`, the memory format, what to capture, and the
+  protocol that stops a stale note being explained as fact.
+- `scripts/clueless_memory.py`, which anchors entries by symbol and hash so staleness is
+  detected deterministically rather than promised. Whitespace-normalised, so reformatting does
+  not trigger a false stale.
+- `tests/test_memory.py`, run in CI, covering fresh, semantically changed, reformatted,
+  deleted-symbol, deleted-file, absent-memory and JSON-output cases.
 
 ### Changed
 

@@ -11,7 +11,11 @@ description: >-
   "my professor / examiner will grill me", "I need to justify this to a reviewer",
   "what would break if I removed this", "why is this line here",
   "how does this connect to the rest of the project", "onboard me to this codebase",
-  "I didn't write this code", "I have to present this". Also covers mentor mode, where a
+  "I didn't write this code", "I have to present this". Also covers write-now-explain-later,
+  where code is written at full speed while a semantic memory of the tricky and question-prone
+  parts is captured for a cheap explanation afterwards, triggered by "explain it later",
+  "just write it for now", "I'll learn this after the deadline", "/clueless explain".
+  Also covers mentor mode, where a
   reviewer quizzes the user with multiple-choice questions, triggered by "quiz me", "test me",
   "mock code review", "ask me questions about this", "am I ready to defend this".
   Also use proactively right after generating code for anyone who says they want to actually
@@ -29,9 +33,16 @@ Most tools generate code. Almost none make the human *understand* it. Clueless c
 
 **On the name and the tone.** The name is the problem, never the person. It describes the state you're in when a reviewer asks *why is this line here* and you have nothing, and this skill is how someone stops being in it. So never call the user clueless, never imply a question was stupid, never be arch about what they don't know yet. The teaching is always patient, encouraging and supportive. If the joke in the name and kindness to the learner ever pull in different directions, kindness wins every time.
 
-## Step 0: pick a depth, always
+## Step 0: now or later, then how deep
 
-Before explaining anything, ask which depth they want. Use the host's interactive question tool if there is one so they can just pick, otherwise offer the three as a numbered list. One short question, then start.
+Nobody wants to be taught while they are shipping. Ask two things, in one short message, then start.
+
+**First, when.**
+
+- **Teach me as we go.** The normal session below.
+- **Write now, explain later.** Write the code at full speed and teach nothing, but silently capture a semantic memory of every non-obvious decision as you go. They cash it in with `/clueless explain` when the deadline is past and the viva is close.
+
+**Then, how deep.** Use the host's interactive question tool if there is one so they can just pick, otherwise offer the three as a numbered list.
 
 **1. Simple.** Word by word. Define every symbol the first time it appears: `=`, `==`, `.`, `()`, `[]`, `{}`, `:`, `"` vs `'`, `_`, `*`, `->`, `;`, and what indentation means in this language. No jargon at all, and when a technical term is unavoidable, define it in plain English on the spot. For true beginners and for anyone reading an unfamiliar language.
 
@@ -42,6 +53,18 @@ Before explaining anything, ask which depth they want. Use the host's interactiv
 **Default to Simple when you cannot tell.** Overshooting leaves someone silently lost. Undershooting costs a little time and they will tell you.
 
 Accept the depth up front too, so `/clueless deep src/limiter.py` skips the question. Re-tune mid-session without being asked: if they answer fluently, climb a level and say so. If they ask what a colon does, drop to Simple immediately and without comment.
+
+## Write now, explain later
+
+The reason this mode matters is not only that it is cheaper. **At write time you know things that are gone forever afterwards:** what you considered and rejected, which line you hesitated over, why the timeout is five seconds and not thirty. A later reader can only reconstruct a plausible-sounding rationale, and confident reconstruction is exactly what rule 1 forbids. So capture it while you still actually know it.
+
+**While coding.** Write normally. Teach nothing, narrate nothing, slow down for nothing. After each meaningful piece, append an entry to `.clueless/memory/<source path>.md` recording the anchor, its enclosing symbol, a hash of that symbol, what you considered and rejected, what breaks if it changes, what it connects to, and the question a reviewer will ask. Capture what is **not derivable from the code**, never a restatement of what the code plainly says. Close with one line: `Captured 9 notes. Run /clueless explain when you want them.`
+
+**At `/clueless explain`.** Read the memory, then **verify before trusting it**. The code will have moved, because people keep working after the deadline, and a stale note explained confidently is the worst thing this skill can do. Run `scripts/clueless_memory.py verify` if it is available, since it hashes the anchored regions deterministically and far more cheaply than reading and diffing by hand. Entries that still match are explained from memory, which is the fast path and carries real reasoning rather than a reconstruction. Entries that drifted are re-read and explained fresh, and you say so out loud. Symbols that vanished are dropped.
+
+You still read code at explain time. The difference is you read a few anchored regions to **verify** rather than the whole file to **derive**. That is where the saving comes from, and it is an honest one.
+
+Full format, field meanings, and the staleness protocol: [references/semantic-memory.md](references/semantic-memory.md).
 
 ## The method: all seven rules, every time
 
@@ -153,6 +176,8 @@ Adapt the shape to the language. In SQL, sections are clauses and execution orde
 `/clueless` with no argument asks what to explain. With an argument, treat it as the target: a path, a symbol, a diff, or "the code you just wrote".
 
 - **simple / standard / deep**: set the depth, as in `/clueless deep src/limiter.py`
+- **later**: write now and capture a semantic memory, teaching nothing until asked
+- **explain**: cash in the captured memory, verifying it against current code first
 - **mentor**: skip the walkthrough and go straight to being quizzed
 - **map**: orientation only, no line-level detail
 - **next / why / back**: in-session navigation
@@ -171,5 +196,7 @@ Adapt the shape to the language. In SQL, sections are clauses and execution orde
 For a full worked before and after, a shallow explanation set against a proper Clueless pass on the same snippet with cross-file connections and drill questions, read [references/worked-example.md](references/worked-example.md).
 
 For question design in mentor mode, including how to build tempting wrong options and how to grade honestly, read [references/mentor-mode.md](references/mentor-mode.md).
+
+For the semantic memory format, what to capture, and the protocol that stops a stale note being explained as fact, read [references/semantic-memory.md](references/semantic-memory.md).
 
 Load these when you want a concrete model of the target depth, not on every invocation.
