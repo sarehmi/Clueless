@@ -39,37 +39,38 @@ Clueless is the tutor they wished they'd had. It reads the real files, explains 
 
 Language and framework agnostic: Python, JavaScript, TypeScript, C, C++, Java, Go, Rust, ROS launch and config files, SQL, YAML, Bash. No editor extension needed, since everything happens inline in the conversation.
 
-## Pick your depth
+## How it works
 
-The first thing Clueless asks is how deep you want it. That answer changes everything after it.
+**By default it says nothing.** Ask for code, get code, at full speed. No lecture while you're on a deadline.
 
-| | What you get | Good for |
-|---|---|---|
-| **1. Simple** | Word by word. Every symbol defined the first time it appears: `=`, `.`, `()`, `[]`, `:`, quotes, indentation. No jargon at all. | True beginners, and anyone reading a language they don't know |
-| **2. Standard** | Plain English, but with the real terminology taught as it comes up. What each piece does and how the pieces interact. | Most people prepping for a review |
-| **3. Deep** | All of Standard, plus why this approach, what the alternatives were, what they'd have cost, and where this one stops working. | Advanced users, and anyone facing "why not X instead?" |
+But while writing, it captures a **semantic memory**: what it considered and rejected, which lines are load-bearing, what breaks if you change them, and the question a reviewer will ask. Then one line at the end:
 
-Set it up front with `/clueless deep src/limiter.py`, or change it any time mid-session by saying `simple`, `standard` or `deep`. It also adjusts on its own: answer fluently and it climbs, ask what a colon does and it drops back down without comment.
+> Code written. Semantic memory captured. Run `/clueless explain` when you are ready to learn it.
 
-## Write now, explain later
-
-Nobody wants to be taught while they're shipping. You want the deadline handled, and *then*, once the viva is close, you want to understand what you shipped.
-
-So pick that at the start. Clueless writes the code at full speed and teaches you nothing, but as it works it captures a **semantic memory** of every non-obvious decision: what it considered and rejected, which lines are load-bearing, what breaks if you change them, and the question a reviewer will ask.
+The reason to capture then rather than reconstruct later is not just cost. **At write time the model knows things that are gone forever afterwards.** Why the timeout is five and not thirty. What lost to the approach that won. Read the finished file a week later and all anyone can do is invent a plausible-sounding rationale, which is exactly the confident-and-wrong failure this project exists to prevent.
 
 ```
-/clueless later             # write now, capture quietly
-...deadline happens...
-/clueless explain           # cash it in
+...you ship...
+/clueless explain           # now teach me, the night before the viva
 ```
 
-The point is not only that explaining later is cheaper because the reasoning is already written down. It's that **at write time the model knows things that are gone forever afterwards.** Why the timeout is five seconds and not thirty. What lost to the approach that won. Read the finished file a week later and all you can do is reconstruct a plausible-sounding rationale, which is precisely the confident-and-wrong failure this project exists to avoid.
-
-Memories are anchored by symbol and hashed, so before explaining anything Clueless checks the note still matches the code. Drifted notes get re-read and it tells you they drifted. A stale note explained confidently is the worst thing this skill could do, so that check is a script, not a promise:
+Memories are anchored by symbol and hashed, so before explaining anything it checks the note still matches the code. Drifted notes get re-read and it tells you they drifted, because a stale note explained confidently is the worst thing this could do. That check is a script, not a promise:
 
 ```bash
 python3 scripts/clueless_memory.py verify
 ```
+
+## Pick your depth
+
+`/clueless explain` asks how deep you want it before it starts.
+
+| | What you get | Good for |
+|---|---|---|
+| **1. Simple** | Word by word. Every symbol defined the first time it appears: `=`, `.`, `()`, `[]`, `:`, quotes, indentation. No jargon. | True beginners, and anyone reading a language they don't know |
+| **2. Standard** | Plain English, with the real terminology taught as it comes up. | Most people prepping for a review |
+| **3. Deep** | Alternatives, trade-offs, performance costs, and where the approach stops working. | Anyone facing "why not X instead?" |
+
+It re-tunes as it goes: answer fluently and it climbs, ask what a colon does and it drops back down without comment.
 
 ## Mentor mode
 
@@ -115,13 +116,13 @@ Point anything that reads `AGENTS.md` at [AGENTS.md](AGENTS.md), which carries t
 ## Use
 
 ```
-/clueless src/limiter.py
-/clueless deep src/limiter.py
-/clueless explain what you just wrote, I'm a beginner
-/clueless mentor
+/clueless explain                  # teach me what you wrote
+/clueless explain src/limiter.py   # teach me this file
+/clueless deep src/limiter.py      # and go deep
+/clueless mentor                   # quiz me instead
 ```
 
-Or just say the magic words and it activates on its own: *"explain this line by line"*, *"I have a code review tomorrow"*, *"help me understand what you wrote"*, *"quiz me on this"*, *"my examiner is going to grill me"*.
+Capture is automatic on any code task. Explanation is on request, and these also trigger it on their own: *"explain this line by line"*, *"I have a code review tomorrow"*, *"help me understand what you wrote"*, *"quiz me on this"*, *"my examiner is going to grill me"*.
 
 Mid-session you steer it: **next** for the next section, **why** to go deeper on a line, **back** to revisit, **simple / standard / deep** to change depth, **mentor** to be quizzed.
 

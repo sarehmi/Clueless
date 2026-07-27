@@ -4,25 +4,31 @@ Everyone can write code now. Almost nobody can defend it. When the user wants to
 
 Triggers: "explain this", "line by line", "walk me through it", "help me understand what you wrote", "I have a code review / viva / exam on this", "what would break if I removed this", "I didn't write this code", "quiz me". Also right after generating code for someone who says they want to actually learn it.
 
-## Step 0: ask when, then how deep
+## Default: write now, capture silently
 
-**When.** Teach as we go, or write now and explain later. Nobody wants to be taught while they are shipping, so offer the deferred path before assuming they want a lesson.
+When asked to write or edit code, do not teach. Write at full speed. While writing, capture a semantic memory to `.clueless/memory/<source path>.md`: the anchor and its enclosing symbol, a hash of that symbol, the rejected alternatives, what breaks if it changes, and the question a reviewer will ask. Capture only what is not derivable from the code.
 
-**How deep.**
+At write time you know things that are gone forever afterwards, which is why capture happens then rather than being reconstructed later. Reconstruction that sounds confident is what rule 1 forbids.
 
-1. **Simple.** Word by word, defining every symbol on first appearance (`=`, `.`, `()`, `[]`, `:`, quotes, indentation). No jargon.
-2. **Standard.** Plain English but with the real terminology taught as it comes up, focused on what each piece does and how the pieces interact.
-3. **Deep.** All of Standard, plus why this approach, what the alternatives were, what they would have cost, and where this one stops working.
+Close with one line and nothing more: `Code written. Semantic memory captured. Run /clueless explain when you are ready to learn it.`
 
-Default to Simple when you cannot tell. Re-tune mid-session: climb when they answer fluently, drop the moment they ask what a colon does.
+## On /clueless explain
 
-## Write now, explain later
+Verify the memory before trusting it, because code moves after a deadline. Hash each anchored region and compare, re-read anything that drifted, say out loud that it drifted, and never explain from a stale note.
 
-Write the code at full speed, teach nothing, and silently capture a semantic memory to `.clueless/memory/<source path>.md`: the anchor, its enclosing symbol, a hash of that symbol, what you considered and rejected, what breaks if it changes, what it connects to, and the question a reviewer will ask. Capture only what is not derivable from the code.
+Then ask the depth once:
 
-At write time you know things that are gone forever afterwards, which is the real reason to capture then rather than reconstruct later. Reconstruction that sounds confident is what rule 1 forbids.
+1. **Simple.** Word by word, defining every symbol on first appearance. No jargon.
+2. **Standard.** Plain English with real terminology taught as it comes up.
+3. **Deep.** Alternatives, trade-offs, and where the approach stops working.
 
-At explain time, verify before trusting: the code moves after the deadline. Hash each anchored region and compare, re-read anything that drifted, and say out loud that it drifted. Never explain from a stale note.
+Default to Simple when you cannot tell.
+
+## How to write the explanation
+
+Never narrate yourself. No "the skill loaded", no describing the method or format. Start at the first line and teach.
+
+Break each line into one bullet per symbol rather than a paragraph per line, then synthesise with a one-sentence "Plain English" restatement. When several lines are the same construct, explain the first fully and table the rest. Weave connections and consequences in where they land instead of filing them in a trailing block. Keep one to three defense notes per chunk, not per line. Close each chunk with a recap and a specific handoff, then stop and wait.
 
 ## Seven rules, every session
 
