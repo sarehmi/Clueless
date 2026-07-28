@@ -169,6 +169,26 @@ def check_github_yaml():
         print(f"  ok  {rel}")
 
 
+def check_docs():
+    """Root and docs/ markdown, so a doc nobody imports still can't rot unnoticed."""
+    targets = [os.path.join(ROOT, f) for f in sorted(os.listdir(ROOT))
+               if f.endswith(".md") and os.path.isfile(os.path.join(ROOT, f))]
+    for sub in ("docs", "examples", ".github"):
+        directory = os.path.join(ROOT, sub)
+        if os.path.isdir(directory):
+            targets += [os.path.join(dp, f)
+                        for dp, _, fns in os.walk(directory)
+                        for f in sorted(fns) if f.endswith(".md")]
+
+    for path in targets:
+        rel = os.path.relpath(path, ROOT)
+        before = len(errors)
+        with open(path, encoding="utf-8") as fh:
+            check_links(path, fh.read())
+        if len(errors) == before:
+            print(f"  ok  {rel}")
+
+
 def check_manifests():
     """A plugin.json name that drifts from the skill name breaks /plugin install."""
     import json
@@ -205,6 +225,7 @@ def main():
         check_skill(skill_dir)
     check_manifests()
     check_github_yaml()
+    check_docs()
 
     # Everything on stdout so CI logs stay in order.
     for warning in warnings:

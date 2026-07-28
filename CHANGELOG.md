@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) as interpreted in
 [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
+## [Unreleased]
+
+### Added
+
+- `docs/design-questions.md`, recording every hard question raised while building this with the
+  answer underneath, marked Resolved, Accepted limitation or Open. Includes the two limitations
+  knowingly lived with (a skill cannot be default behavior without a hook, and capture cannot be
+  literally silent because the write is a visible tool call), and the questions still unanswered
+  (who pays for capture, whether this beats the alternative at all, and the benchmark).
+- The validator now link-checks all root, `docs/`, `examples/` and `.github/` markdown, so a doc
+  nothing imports still cannot rot unnoticed.
+
 ## [0.2.0] - 2026-07-27
 
 ### Changed

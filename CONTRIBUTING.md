@@ -33,7 +33,7 @@ Then run `/clueless` on a file you didn't write and check the output against the
 
 **Adding trigger phrases.** The `description` is the only thing that decides whether the skill activates. Real phrases people actually type are worth more than synonyms you invented. Say where you saw it used.
 
-**Editing the method.** The seven rules are the product. Changes to them need a reason grounded in a session that went wrong, not a preference. Include the transcript, or at least describe it.
+**Editing the method.** Read [docs/design-questions.md](docs/design-questions.md) first, since the question you are about to raise probably has an answer there, including the reasons some things are the way they are. The seven rules are the product. Changes to them need a reason grounded in a session that went wrong, not a preference. Include the transcript, or at least describe it.
 
 **Adding examples.** See [examples/README.md](examples/README.md) for the bar.
 

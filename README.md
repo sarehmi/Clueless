@@ -194,9 +194,13 @@ Start with the [good first issues](https://github.com/RandilFdo/Clueless/labels/
 
 The highest-value thing you can file is a [wrong explanation](https://github.com/RandilFdo/Clueless/issues/new?template=wrong-explanation.yml). Someone may be about to repeat it to a reviewer, and those failures are invisible unless reported.
 
+Before proposing a change to the method, read [docs/design-questions.md](docs/design-questions.md). It records every hard question this project has hit with the answer underneath, including the ones still unresolved and the two limitations we knowingly live with.
+
 Setup and review bar: [CONTRIBUTING.md](CONTRIBUTING.md). Behaviour expectations: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Release history: [CHANGELOG.md](CHANGELOG.md).
 
-## Open question
+## Open questions
+
+The honest ones are all in [docs/design-questions.md](docs/design-questions.md), including whether this is worth building at all. Two matter most.
 
 Teaching costs more output tokens than summarising. Two claims are worth testing, and nobody has measured either.
 
