@@ -15,18 +15,18 @@
 6. ORDER BY total_employees DESC;
 ```
 
-Say next to continue.
+*Say next to continue.*
 
-Execution Order & Flaws:
+## Execution Order & Flaws:
 
 
 The database processes the query logically: FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY.
 
 Honest catch: The code uses COUNT(employee_id) on line 1 and 5. If employee_id is the primary key (which doesn't allow NULLs), COUNT(*) is generally preferred and faster in many engines, as it doesn't force the database to evaluate the specific column for NULL values.
 
-Say next to continue.
+*Say next to continue.*
 
-Connections & Consequences:
+## Connections & Consequences:
 
 
 Connections:
@@ -37,13 +37,13 @@ src/queries/get_active_departments.sql:3 queries against this exact schema defin
 
 src/app/dashboard.py:112 takes the resulting total_employees column from this query and maps it to the admin UI chart.
 
-Consequences:
+## Consequences:
 
 Delete line 5 (HAVING COUNT(employee_id) > 5) and try to move that logic into line 3 (WHERE status = 'Active' AND COUNT(employee_id) > 5). The query instantly breaks with a syntax error. The WHERE clause evaluates row-by-row before aggregates exist.
 
-Say next to continue
+*Say next to continue.*
 
-Defense
+## Defense
 If the examiner asks: "Why didn't you put the status = 'Active' check in the HAVING clause instead of WHERE? It would still return the same result."
  answer: "It works, but it's terribly inefficient. WHERE filters rows before grouping. Putting it in HAVING forces the database to group all rows (including inactive ones) first, and then filter them out later, wasting memory and CPU."
 
@@ -52,10 +52,10 @@ answer: "The WHERE clause on line 3 will fail to match and return zero rows, bec
 from using an index on the status column."
 
 
-Before and After:
+## Before and After:
 
-Before (Generic tool):
+ Before (Generic tool):
 Identifies WHERE as a filter and HAVING as a filter without context.
 
-After (Clueless):
+ After (Clueless):
 Explains the temporal mismatch between reading the code and the engine executing it, linking schema to the UI.
