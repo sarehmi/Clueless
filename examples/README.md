@@ -5,6 +5,7 @@ Worked transcripts: the same code explained the way most tools explain it, then 
 | Example | Language | Shows |
 |---|---|---|
 | [Token bucket rate limiter](../skills/clueless/references/worked-example.md) | Python | Word-level syntax, a config value traced across three files, two real bugs caught mid-explanation, six drill questions |
+| [SQL Execution Order: WHERE vs HAVING](sql-execution-order.md) | SQL | Explains the temporal mismatch between reading code and database execution, highlighting the consequences of moving aggregate filters. |
 
 ## Where transcripts live
 
